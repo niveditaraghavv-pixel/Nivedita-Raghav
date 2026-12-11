@@ -73,31 +73,31 @@ export const AttritionExplorerSection: React.FC<AttritionExplorerSectionProps> =
       {/* 5 Core Interactive Charts + Breakdown Tables */}
       <div ref={chartsRef} className="space-y-6">
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          <div className="xl:col-span-2 bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm transition-all duration-150 hover:shadow-md">
+          <div className="xl:col-span-2 lavender-card lavender-card-hover border rounded-3xl p-6 shadow-sm">
             <DepartmentAttritionChart analytics={analytics} />
           </div>
-          <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm transition-all duration-150 hover:shadow-md">
+          <div className="lavender-card lavender-card-hover border rounded-3xl p-6 shadow-sm">
             <ExitTypeDoughnutChart analytics={analytics} />
           </div>
         </div>
 
-        <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm transition-all duration-150 hover:shadow-md">
+        <div className="lavender-card lavender-card-hover border rounded-3xl p-6 shadow-sm">
           <MonthlyExitsLineChart analytics={analytics} />
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-          <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm transition-all duration-150 hover:shadow-md">
+          <div className="lavender-card lavender-card-hover border rounded-3xl p-6 shadow-sm">
             <JobLevelAttritionChart analytics={analytics} />
           </div>
-          <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm transition-all duration-150 hover:shadow-md">
+          <div className="lavender-card lavender-card-hover border rounded-3xl p-6 shadow-sm">
             <ExitReasonsHorizontalChart analytics={analytics} />
           </div>
         </div>
 
         {/* Breakdown Tables */}
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-          <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm">
-            <h3 className="font-editorial text-lg font-semibold text-slate-950">
+          <div className="lavender-card border rounded-3xl p-6 shadow-sm">
+            <h3 className="font-editorial text-lg font-semibold text-indigo-950">
               Department Attrition Breakdown
             </h3>
             <p className="text-xs text-slate-500 mt-0.5 mb-4">
@@ -154,8 +154,8 @@ export const AttritionExplorerSection: React.FC<AttritionExplorerSectionProps> =
             )}
           </div>
 
-          <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm">
-            <h3 className="font-editorial text-lg font-semibold text-slate-950">
+          <div className="lavender-card border rounded-3xl p-6 shadow-sm">
+            <h3 className="font-editorial text-lg font-semibold text-indigo-950">
               Location &amp; Work-Mode Breakdown
             </h3>
             <p className="text-xs text-slate-500 mt-0.5 mb-4">

@@ -17,8 +17,8 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ analytics }) => {
       localeFormat: true,
       caption: `${analytics.totalStayed.toLocaleString()} retained in active cohort`,
       icon: Users,
-      accentClass: 'text-slate-950',
-      iconColor: 'text-slate-600',
+      accentClass: 'text-indigo-950',
+      iconColor: 'text-violet-600',
     },
     {
       label: 'Employee Exits',
@@ -50,8 +50,8 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ analytics }) => {
       localeFormat: false,
       caption: `Retained employees average ${analytics.avgTenureStayers.toFixed(2)} yrs`,
       icon: Clock,
-      accentClass: 'text-slate-950',
-      iconColor: 'text-slate-600',
+      accentClass: 'text-indigo-950',
+      iconColor: 'text-violet-600',
     },
   ];
 
@@ -72,7 +72,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ analytics }) => {
       label: 'Voluntary Share of Total Exits',
       value: formatPct(analytics.voluntaryShare),
       detail: `${analytics.voluntaryExits.toLocaleString()} of ${analytics.totalExits.toLocaleString()} total exits`,
-      valueClass: 'text-slate-950',
+      valueClass: 'text-indigo-950',
     },
   ];
 
@@ -86,7 +86,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ analytics }) => {
             <div
               key={card.label}
               style={{ animationDelay: `${index * 60}ms` }}
-              className="animate-fade-slide-up bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md"
+              className="animate-fade-slide-up lavender-card lavender-card-hover border rounded-3xl p-5 sm:p-6 shadow-sm"
             >
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-semibold text-slate-600 tracking-wide">{card.label}</p>
@@ -115,11 +115,11 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ analytics }) => {
         {breakdownItems.map((item) => (
           <div
             key={item.label}
-            className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl px-5 sm:px-6 py-4 shadow-sm flex items-center justify-between gap-4 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md"
+            className="lavender-card lavender-card-hover border rounded-3xl px-5 sm:px-6 py-4 shadow-sm flex items-center justify-between gap-4"
           >
             <div className="min-w-0">
               <p className="text-xs font-semibold text-slate-600">{item.label}</p>
-              <p className="mt-1 text-xs text-slate-400 truncate">{item.detail}</p>
+              <p className="mt-1 text-xs text-slate-500 truncate">{item.detail}</p>
             </div>
             <p className={`text-xl font-semibold tabular-figures shrink-0 ${item.valueClass}`}>
               {item.value}

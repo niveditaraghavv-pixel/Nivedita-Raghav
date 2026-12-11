@@ -29,8 +29,8 @@ const EmptyChartState: React.FC<{ title: string; message: string }> = ({ title, 
 );
 
 const InsightCaption: React.FC<{ text: string }> = ({ text }) => (
-  <div className="mt-4 pt-3.5 border-t border-slate-200/80 text-xs text-slate-600 leading-relaxed">
-    <span className="font-semibold text-slate-900">Observed Pattern: </span>
+  <div className="mt-4 pt-3.5 border-t border-violet-200/75 text-xs text-slate-600 leading-relaxed">
+    <span className="font-semibold text-indigo-950">Observed Pattern: </span>
     <span>{text}</span>
   </div>
 );
@@ -189,8 +189,8 @@ export const ExitTypeDoughnutChart: React.FC<ChartProps> = ({ analytics }) => {
           data: [analytics.voluntaryExits, analytics.involuntaryExits],
           backgroundColor: [CHART_COLORS.cyanDark, CHART_COLORS.violet],
           hoverBackgroundColor: ['#0E7490', '#5B21B6'],
-          borderColor: '#FAFBFD',
-          hoverBorderColor: '#070C1A',
+          borderColor: '#FAF7FF',
+          hoverBorderColor: '#1E1B4B',
           borderWidth: 3,
           hoverBorderWidth: 2,
           hoverOffset: 8,
@@ -500,7 +500,7 @@ export const AttritionSignalsChart: React.FC<ChartProps> = ({ analytics }) => {
         <div
           role="group"
           aria-label="Select attrition signal dimension"
-          className="inline-flex items-center p-1 rounded-xl bg-slate-200/70 border border-slate-200 self-start md:self-auto"
+          className="inline-flex items-center p-1 rounded-2xl bg-violet-100/80 border border-violet-200/80 self-start md:self-auto"
         >
           {(
             [

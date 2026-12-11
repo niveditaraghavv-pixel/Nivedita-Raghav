@@ -57,18 +57,18 @@ export const UploadModal: React.FC<UploadModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050814]/75 backdrop-blur-xs animate-fade-slide-up"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0E23]/75 backdrop-blur-xs animate-fade-slide-up"
       role="dialog"
       aria-modal="true"
       aria-labelledby="upload-modal-title"
     >
-      <div className="w-full max-w-xl bg-[#FAFBFD] border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-2xl">
+      <div className="w-full max-w-xl lavender-card border rounded-3xl p-6 sm:p-7 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-violet-700">Dataset Ingestion</p>
             <h2
               id="upload-modal-title"
-              className="mt-1 font-editorial text-2xl font-semibold text-slate-950"
+              className="mt-1 font-editorial text-2xl font-semibold text-indigo-950"
             >
               Upload Excel or CSV Workforce Data
             </h2>

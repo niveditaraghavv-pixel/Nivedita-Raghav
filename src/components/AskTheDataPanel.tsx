@@ -32,7 +32,7 @@ export const AskTheDataPanel: React.FC<AskTheDataPanelProps> = ({
     <section
       id="ask-the-data"
       aria-labelledby="ask-the-data-heading"
-      className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 sm:p-7 shadow-sm"
+      className="lavender-card border rounded-3xl p-6 sm:p-7 shadow-sm"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div>
@@ -42,7 +42,7 @@ export const AskTheDataPanel: React.FC<AskTheDataPanelProps> = ({
           </div>
           <h3
             id="ask-the-data-heading"
-            className="mt-1 font-editorial text-xl sm:text-2xl font-semibold text-slate-950"
+            className="mt-1 font-editorial text-xl sm:text-2xl font-semibold text-indigo-950"
           >
             Ask the Data
           </h3>
@@ -72,10 +72,10 @@ export const AskTheDataPanel: React.FC<AskTheDataPanelProps> = ({
               type="button"
               onClick={() => setSelectedQuestion(chip.id)}
               aria-pressed={isActive}
-              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
+              className={`px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium transition-all cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
                 isActive
-                  ? 'bg-violet-600 text-white shadow-xs'
-                  : 'bg-white text-slate-800 border border-slate-200 hover:border-violet-400 hover:text-violet-900'
+                  ? 'bg-violet-600 text-white shadow-sm'
+                  : 'bg-white text-indigo-950 border border-violet-200/80 hover:border-violet-400 hover:bg-violet-50/70'
               }`}
             >
               {chip.question}
@@ -87,12 +87,12 @@ export const AskTheDataPanel: React.FC<AskTheDataPanelProps> = ({
       {/* Conversational Answer Panel */}
       <div
         key={selectedQuestion}
-        className="mt-6 pt-5 border-t border-slate-200/90 space-y-4 animate-fade-slide-up"
+        className="mt-6 pt-5 border-t border-violet-200/80 space-y-4 animate-fade-slide-up"
       >
         {/* Prompt Echo */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
           <p className="font-medium text-slate-700">
-            Question: <span className="text-slate-950 font-semibold">{answer.question}</span>
+            Question: <span className="text-indigo-950 font-semibold">{answer.question}</span>
           </p>
           <span className="truncate max-w-md">{answer.scopeLabel}</span>
         </div>
@@ -101,7 +101,7 @@ export const AskTheDataPanel: React.FC<AskTheDataPanelProps> = ({
         <div className="space-y-2">
           <p
             className={`font-editorial text-lg sm:text-xl font-semibold leading-snug ${
-              answer.isMissingData ? 'text-slate-800' : 'text-slate-950'
+              answer.isMissingData ? 'text-slate-800' : 'text-indigo-950'
             }`}
           >
             {answer.headlineAnswer}
@@ -129,21 +129,21 @@ export const AskTheDataPanel: React.FC<AskTheDataPanelProps> = ({
           </button>
 
           {showCalculation && (
-            <div className="mt-3 pt-4 border-t border-slate-200/80 space-y-4 text-xs">
+            <div className="mt-3 pt-4 border-t border-violet-200/75 space-y-4 text-xs">
               <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                   <dt className="font-semibold text-slate-500">Formula</dt>
-                  <dd className="mt-1 text-slate-900 font-medium">{answer.calculation.formula}</dd>
+                  <dd className="mt-1 text-indigo-950 font-medium">{answer.calculation.formula}</dd>
                 </div>
                 <div>
                   <dt className="font-semibold text-slate-500">Numerator</dt>
-                  <dd className="mt-1 text-slate-900 tabular-nums">
+                  <dd className="mt-1 text-indigo-950 tabular-nums">
                     {answer.calculation.numerator}
                   </dd>
                 </div>
                 <div>
                   <dt className="font-semibold text-slate-500">Denominator</dt>
-                  <dd className="mt-1 text-slate-900 tabular-nums">
+                  <dd className="mt-1 text-indigo-950 tabular-nums">
                     {answer.calculation.denominator}
                   </dd>
                 </div>
@@ -156,15 +156,15 @@ export const AskTheDataPanel: React.FC<AskTheDataPanelProps> = ({
               </dl>
 
               {answer.calculation.breakdown.length > 0 && (
-                <div className="pt-3 border-t border-slate-200/70">
+                <div className="pt-3 border-t border-violet-200/70">
                   <p className="font-semibold text-slate-500 mb-2">Supporting Cohort Values</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1.5">
                     {answer.calculation.breakdown.map((row) => (
                       <div
                         key={row.label}
-                        className="flex items-center justify-between gap-3 py-1 border-b border-slate-200/50"
+                        className="flex items-center justify-between gap-3 py-1 border-b border-violet-200/50"
                       >
-                        <span className="font-medium text-slate-800 truncate">{row.label}</span>
+                        <span className="font-medium text-indigo-950 truncate">{row.label}</span>
                         <span className="font-mono text-slate-600 tabular-figures shrink-0">
                           {row.value}
                         </span>

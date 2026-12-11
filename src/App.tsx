@@ -1,12 +1,20 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Download, FileText, Menu, UploadCloud, X } from 'lucide-react';
+import { User, onAuthStateChanged } from 'firebase/auth';
+import { CheckCircle2, Download, FileText, LogOut, Menu, UploadCloud, X } from 'lucide-react';
 import { BUILTIN_DATASET } from './data/builtinDataset';
+import {
+  auth,
+  savePreferredSection,
+  signOutUser,
+  syncSignedInUserProfile,
+} from './firebase';
 import { DatasetMeta, EmployeeRecord, FilterState, NavSection } from './types/hr';
 import { computeAnalytics, filterRecords, formatPct, getFilterOptions } from './utils/analytics';
 import { generateHRStory } from './utils/storyEngine';
 import { ParseResult } from './utils/fileParser';
 import { downloadFilteredCSV, downloadHRStoryText } from './utils/exporters';
 import { RetenSightLogo } from './components/Logo';
+import { LoginPage } from './components/LoginPage';
 import { FilterBar } from './components/FilterBar';
 import { OverviewSection } from './components/OverviewSection';
 import { AttritionExplorerSection } from './components/AttritionExplorerSection';
@@ -42,6 +50,10 @@ const INITIAL_FILTERS: FilterState = {
 };
 
 export default function App() {
+  const [authReady, setAuthReady] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [avatarError, setAvatarError] = useState(false);
+
   const [records, setRecords] = useState<EmployeeRecord[]>(BUILTIN_DATASET);
   const [datasetMeta, setDatasetMeta] = useState<DatasetMeta>(DEFAULT_META);
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS);
@@ -64,6 +76,7 @@ export default function App() {
     width: 0,
   });
   const toastTimerRef = useRef<number | null>(null);
+  const syncedUidRef = useRef<string | null>(null);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -74,6 +87,30 @@ export default function App() {
       setToastMessage(null);
     }, 4000);
   }, []);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser);
+      setAvatarError(false);
+      setAuthReady(true);
+      if (!firebaseUser) {
+        syncedUidRef.current = null;
+      }
+    });
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    if (!authReady || !user || syncedUidRef.current === user.uid) return;
+    syncedUidRef.current = user.uid;
+    void syncSignedInUserProfile(user, 'overview')
+      .then((preferred) => {
+        setActiveSection(preferred);
+      })
+      .catch(() => {
+        // Structured error logged in syncSignedInUserProfile; keep session responsive
+      });
+  }, [authReady, user]);
 
   useEffect(() => {
     return () => {
@@ -91,10 +128,11 @@ export default function App() {
   }, [activeSection]);
 
   useLayoutEffect(() => {
+    if (!user) return;
     updateNavUnderline();
     window.addEventListener('resize', updateNavUnderline);
     return () => window.removeEventListener('resize', updateNavUnderline);
-  }, [updateNavUnderline]);
+  }, [updateNavUnderline, user]);
 
   const filterOptions = useMemo(() => getFilterOptions(records), [records]);
 
@@ -160,18 +198,45 @@ export default function App() {
     setActiveSection(id);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (user) {
+      void savePreferredSection(user, id).catch(() => {});
+    }
   };
 
+  const handleSignOut = async () => {
+    try {
+      await signOutUser();
+      setActiveSection('overview');
+    } catch {
+      showToast('Unable to sign out right now. Please retry.');
+    }
+  };
+
+  if (!authReady) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0B0E23] text-violet-100 p-6">
+        <RetenSightLogo className="w-12 h-12 animate-gentle-float" />
+        <p className="mt-4 font-editorial text-lg text-violet-100">Opening RetenSight...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LoginPage />;
+  }
+
+  const userInitial = (user.displayName || user.email || 'R').trim().charAt(0).toUpperCase();
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#070C1A] text-slate-100">
+    <div className="min-h-screen flex flex-col text-slate-100">
       {/* Top Navigation Bar — 3-zone contract */}
-      <header className="sticky top-0 z-30 bg-[#070C1A]/90 backdrop-blur-md border-b border-slate-800/80">
+      <header className="sticky top-0 z-30 bg-[#0D1028]/85 backdrop-blur-md border-b border-violet-300/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: RetenSight Brand Mark & Wordmark */}
           <button
             type="button"
             onClick={() => selectSection('overview')}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-lg"
+            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 rounded-xl"
           >
             <RetenSightLogo className="w-8 h-8 shrink-0" />
             <span className="font-editorial text-xl font-semibold tracking-tight text-white whitespace-nowrap shrink-0">
@@ -179,7 +244,7 @@ export default function App() {
             </span>
           </button>
 
-          {/* Zone 2: Clean 6-Item Navigation Links with Animated Underline */}
+          {/* Zone 2: Clean 6-Item Navigation Links with Animated Lavender Underline */}
           <nav
             ref={navContainerRef}
             aria-label="Primary Navigation"
@@ -195,8 +260,8 @@ export default function App() {
                   }}
                   type="button"
                   onClick={() => selectSection(link.id)}
-                  className={`h-full px-0.5 text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
-                    isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                  className={`h-full px-0.5 text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${
+                    isActive ? 'text-violet-100' : 'text-slate-300 hover:text-violet-200'
                   }`}
                 >
                   {link.label}
@@ -210,16 +275,16 @@ export default function App() {
                 transform: `translateX(${underlineStyle.left}px)`,
                 width: `${underlineStyle.width}px`,
               }}
-              className="pointer-events-none absolute bottom-0 left-0 h-0.5 bg-violet-400 transition-all duration-200 ease-out motion-reduce:transition-none"
+              className="pointer-events-none absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-violet-300 to-cyan-300 transition-all duration-200 ease-out motion-reduce:transition-none"
             />
           </nav>
 
-          {/* Zone 3: 1 Primary Action + Mobile/Tablet Menu Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Primary Upload Action + Authenticated User Sign Out + Mobile Menu */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setUploadModalOpen(true)}
-              className="h-9 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="h-9 px-3.5 sm:px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
             >
               <UploadCloud className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Upload Dataset</span>
@@ -228,9 +293,32 @@ export default function App() {
 
             <button
               type="button"
+              onClick={handleSignOut}
+              title={`Signed in as ${user.displayName || user.email || 'User'} — Sign out`}
+              className="h-9 px-2.5 sm:px-3 rounded-xl border border-violet-300/25 bg-[#16193B] hover:bg-violet-900/40 text-violet-100 text-xs font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+            >
+              {user.photoURL && !avatarError ? (
+                <img
+                  src={user.photoURL}
+                  alt={user.displayName || 'Account avatar'}
+                  referrerPolicy="no-referrer"
+                  onError={() => setAvatarError(true)}
+                  className="w-5 h-5 rounded-full object-cover border border-violet-300/40 shrink-0"
+                />
+              ) : (
+                <span className="w-5 h-5 rounded-full bg-violet-500/35 text-violet-100 text-[11px] font-semibold inline-flex items-center justify-center shrink-0">
+                  {userInitial}
+                </span>
+              )}
+              <LogOut className="w-3.5 h-3.5 text-violet-300 shrink-0" />
+              <span className="hidden xl:inline">Sign Out</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+              className="lg:hidden p-2 rounded-xl text-violet-200 hover:text-white hover:bg-violet-900/40 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -241,7 +329,7 @@ export default function App() {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile Navigation"
-            className="lg:hidden border-t border-slate-800 bg-[#0A1124] px-4 py-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 animate-fade-slide-up"
+            className="lg:hidden border-t border-violet-300/15 bg-[#101331] px-4 py-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 animate-fade-slide-up"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -252,8 +340,8 @@ export default function App() {
                   onClick={() => selectSection(link.id)}
                   className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-violet-600/20 text-white border border-violet-500/40'
-                      : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                      ? 'bg-violet-500/25 text-white border border-violet-300/40'
+                      : 'text-slate-300 hover:bg-violet-900/30 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -266,13 +354,13 @@ export default function App() {
 
       {/* Secondary Section Compact Masthead */}
       {activeSection !== 'overview' && (
-        <section className="border-b border-slate-800/80 bg-[#070C1A]">
+        <section className="border-b border-violet-300/15 bg-[#0D1028]/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-cyan-300 tracking-wide">
+              <p className="text-xs font-medium text-violet-200 tracking-wide">
                 RetenSight · Workforce Intelligence &amp; Retention Analytics
-                <span aria-hidden="true" className="mx-2 text-slate-600">·</span>
-                <span className="text-slate-300 tabular-nums">{datasetMeta.reportingPeriod}</span>
+                <span aria-hidden="true" className="mx-2 text-violet-400/60">·</span>
+                <span className="text-cyan-200 tabular-nums">{datasetMeta.reportingPeriod}</span>
               </p>
               <p className="mt-1 text-sm text-slate-300 tabular-nums">
                 Active Cohort:{' '}
@@ -292,18 +380,18 @@ export default function App() {
                 type="button"
                 onClick={handleDownloadCSV}
                 disabled={filteredRecords.length === 0}
-                className="h-9 px-3.5 rounded-xl border border-slate-700 bg-[#0C142B] hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-medium text-slate-100 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-9 px-3.5 rounded-xl border border-violet-300/25 bg-[#15183A] hover:bg-violet-900/40 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-medium text-slate-100 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <Download className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                 <span>Filtered CSV</span>
               </button>
               <button
                 type="button"
                 onClick={handleDownloadStory}
                 disabled={story.isEmpty}
-                className="h-9 px-3.5 rounded-xl border border-violet-500/40 bg-violet-600/20 hover:bg-violet-600/35 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-medium text-violet-100 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-9 px-3.5 rounded-xl border border-violet-400/40 bg-violet-500/20 hover:bg-violet-500/35 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-medium text-violet-100 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <FileText className="w-3.5 h-3.5 text-violet-300 shrink-0" />
+                <FileText className="w-3.5 h-3.5 text-violet-200 shrink-0" />
                 <span>Download Story</span>
               </button>
             </div>
@@ -376,13 +464,13 @@ export default function App() {
             {activeSection === 'ask' && (
               <div className="space-y-6">
                 <div className="px-1">
-                  <p className="text-xs font-semibold text-cyan-300 tracking-wide">
+                  <p className="text-xs font-semibold text-violet-200 tracking-wide">
                     RetenSight · Ask the Data
                   </p>
                   <h2 className="mt-1 font-editorial text-2xl sm:text-3xl font-semibold text-white">
                     Instant Workforce Answers From Verified Cohort Metrics
                   </h2>
-                  <p className="mt-1 text-sm text-slate-300 max-w-2xl">
+                  <p className="mt-1 text-sm text-violet-100/80 max-w-2xl">
                     Interrogate the active filtered dataset with preset questions and inspect exact
                     numerators, denominators, and calculation steps.
                   </p>
@@ -413,16 +501,16 @@ export default function App() {
       </main>
 
       {/* Commercial Footer */}
-      <footer className="border-t border-slate-800/80 bg-[#070C1A] mt-10">
+      <footer className="border-t border-violet-300/15 bg-[#0D1028]/70 mt-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <div className="flex items-center gap-2.5">
             <RetenSightLogo className="w-5 h-5 shrink-0" />
             <span>
-              <strong className="text-slate-200 font-semibold">RetenSight</strong> — Workforce
+              <strong className="text-violet-100 font-semibold">RetenSight</strong> — Workforce
               Intelligence &amp; Retention Analytics
             </span>
           </div>
-          <span className="tabular-nums text-slate-500">
+          <span className="tabular-nums text-violet-200/60">
             See the Patterns. Understand the Exits. Strengthen Retention. · {datasetMeta.reportingPeriod}
           </span>
         </div>
@@ -433,15 +521,15 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#0C142B] border border-cyan-400/40 text-slate-100 rounded-xl px-4 py-3 shadow-xl flex items-start gap-3 animate-fade-slide-up"
+          className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#14173A] border border-violet-300/40 text-violet-50 rounded-2xl px-4 py-3 shadow-2xl flex items-start gap-3 animate-fade-slide-up"
         >
-          <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-cyan-300 mt-0.5 shrink-0" />
           <p className="text-xs sm:text-sm font-medium leading-snug flex-1">{toastMessage}</p>
           <button
             type="button"
             onClick={() => setToastMessage(null)}
             aria-label="Dismiss notification"
-            className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="text-violet-300 hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

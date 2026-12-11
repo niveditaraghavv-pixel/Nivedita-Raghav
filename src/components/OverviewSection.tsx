@@ -97,21 +97,26 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
 
   return (
     <div className="space-y-8">
-      {/* Executive Hero Dashboard */}
-      <section className="pt-2 sm:pt-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      {/* Executive Hero Dashboard with Whimsical Lavender Backdrop */}
+      <section className="relative pt-2 sm:pt-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 right-12 w-72 h-72 rounded-full bg-violet-400/15 blur-3xl"
+        />
+
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left Hero Column: RETENSIGHT Headline, Supporting Copy, CTA & "The Story So Far" */}
           <div className="animate-fade-slide-up lg:col-span-8 flex flex-col justify-between gap-6">
             <div>
-              <p className="text-xs font-medium text-cyan-300 tracking-wide">
+              <p className="text-xs font-medium text-violet-200 tracking-wide">
                 Workforce Intelligence &amp; Retention Analytics
-                <span aria-hidden="true" className="mx-2 text-slate-600">·</span>
-                <span className="text-slate-300 tabular-nums">
+                <span aria-hidden="true" className="mx-2 text-violet-400/60">·</span>
+                <span className="text-cyan-200 tabular-nums">
                   {datasetMeta.reportingPeriod}
                 </span>
               </p>
 
-              <p className="mt-3 text-xs sm:text-sm font-semibold tracking-[0.22em] text-violet-300">
+              <p className="mt-3 text-xs sm:text-sm font-semibold tracking-[0.24em] text-violet-300">
                 RETENSIGHT
               </p>
 
@@ -119,7 +124,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 See the Patterns. Understand the Exits. Strengthen Retention.
               </h1>
 
-              <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg text-violet-100/80 max-w-2xl leading-relaxed">
                 Turn workforce data into meaningful insights. Discover attrition patterns,
                 understand employee exits, and make smarter retention decisions.
               </p>
@@ -129,7 +134,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 <button
                   type="button"
                   onClick={onExploreData}
-                  className="h-11 px-5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="h-11 px-5 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
                 >
                   <span>Explore Workforce Insights</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
@@ -139,9 +144,9 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   type="button"
                   onClick={onDownloadCSV}
                   disabled={filteredCount === 0}
-                  className="h-11 px-4 rounded-xl border border-slate-700 bg-[#0C142B] hover:bg-slate-800/90 disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm font-medium text-slate-100 inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="h-11 px-4 rounded-2xl border border-violet-300/25 bg-[#15183A] hover:bg-violet-900/40 disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm font-medium text-violet-100 inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Download className="w-4 h-4 text-cyan-400 shrink-0" />
+                  <Download className="w-4 h-4 text-cyan-300 shrink-0" />
                   <span>Filtered CSV</span>
                 </button>
 
@@ -149,7 +154,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   type="button"
                   onClick={onDownloadStory}
                   disabled={story.isEmpty}
-                  className="h-11 px-4 rounded-xl border border-slate-700 bg-[#0C142B] hover:bg-slate-800/90 disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm font-medium text-slate-100 inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="h-11 px-4 rounded-2xl border border-violet-300/25 bg-[#15183A] hover:bg-violet-900/40 disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm font-medium text-violet-100 inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-violet-300 shrink-0" />
                   <span>Download Story</span>
@@ -158,16 +163,16 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             </div>
 
             {/* Dynamic Insight Preview: "The Story So Far" */}
-            <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md">
+            <div className="lavender-card lavender-card-hover border rounded-3xl p-5 sm:p-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-violet-700">
                     <BookOpenText className="w-4 h-4 shrink-0" />
                     <span>The Story So Far</span>
-                    <span aria-hidden="true" className="text-slate-300">·</span>
+                    <span aria-hidden="true" className="text-violet-300">·</span>
                     <span className="text-slate-500 font-normal truncate">{story.scopeLabel}</span>
                   </div>
-                  <p className="text-sm sm:text-[15px] text-slate-800 leading-relaxed font-medium">
+                  <p className="text-sm sm:text-[15px] text-indigo-950 leading-relaxed font-medium">
                     {storySoFarText}
                   </p>
                 </div>
@@ -213,15 +218,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       {/* Interactive Visual Analytics Experiences */}
       <section aria-label="Overview Analytics Visuals" className="space-y-6">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-          <div className="xl:col-span-7 bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+          <div className="xl:col-span-7 lavender-card border rounded-3xl p-6 shadow-sm">
             <DepartmentAttritionChart analytics={analytics} />
           </div>
-          <div className="xl:col-span-5 bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+          <div className="xl:col-span-5 lavender-card border rounded-3xl p-6 shadow-sm">
             <ExitTypeDoughnutChart analytics={analytics} />
           </div>
         </div>
 
-        <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+        <div className="lavender-card border rounded-3xl p-6 shadow-sm">
           <AttritionSignalsChart analytics={analytics} />
         </div>
       </section>

@@ -173,10 +173,10 @@ export const DataExplorerSection: React.FC<DataExplorerSectionProps> = ({
       </div>
 
       {/* Dataset Upload Panel */}
-      <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+      <div className="lavender-card border rounded-3xl p-6 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
           <div>
-            <h3 className="font-editorial text-xl font-semibold text-slate-950">
+            <h3 className="font-editorial text-xl font-semibold text-indigo-950">
               Upload Compatible HR Dataset (.xlsx, .xls, .csv)
             </h3>
             <p className="mt-1 text-xs sm:text-sm text-slate-600">
@@ -313,9 +313,9 @@ export const DataExplorerSection: React.FC<DataExplorerSectionProps> = ({
       </div>
 
       {/* Data Explorer Table Card */}
-      <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
+      <div className="lavender-card border rounded-3xl shadow-sm overflow-hidden">
         {/* Filtered Summary Header */}
-        <div className="px-6 py-4 bg-[#0C142B] text-slate-100 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+        <div className="px-6 py-4 bg-gradient-to-r from-[#14173A] to-[#1D1B49] text-slate-100 border-b border-violet-300/20 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
             <div>
               <span className="text-slate-400">Filtered Headcount</span>
@@ -362,9 +362,9 @@ export const DataExplorerSection: React.FC<DataExplorerSectionProps> = ({
         </div>
 
         {/* Search & CSV Download Bar */}
-        <div className="p-6 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-6 border-b border-violet-200/75 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h3 className="font-editorial text-xl font-semibold text-slate-950">
+            <h3 className="font-editorial text-xl font-semibold text-indigo-950">
               Employee Records Table
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -452,7 +452,7 @@ export const DataExplorerSection: React.FC<DataExplorerSectionProps> = ({
           <div className="overflow-x-auto bg-white">
             <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="bg-[#FAFBFD] border-b border-slate-200 text-slate-600">
+                <tr className="bg-[#F6F2FF] border-b border-violet-200/80 text-indigo-950/80">
                   {DISPLAY_COLUMNS.map((col) => {
                     const isSorted = sortKey === col.key;
                     return (
@@ -571,7 +571,7 @@ export const DataExplorerSection: React.FC<DataExplorerSectionProps> = ({
         )}
 
         {/* Pagination Footer */}
-        <div className="px-6 py-3.5 border-t border-slate-200 bg-[#FAFBFD] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
+        <div className="px-6 py-3.5 border-t border-violet-200/75 bg-[#FAF7FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
           <span className="tabular-nums">
             Showing{' '}
             <strong>

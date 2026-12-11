@@ -63,12 +63,12 @@ const SignalCardShell: React.FC<SignalCardShellProps> = ({
 
   return (
     <article
-      className={`bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-6 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between ${className}`}
+      className={`lavender-card lavender-card-hover border rounded-3xl p-6 shadow-sm flex flex-col justify-between ${className}`}
     >
       <div>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="font-editorial text-lg font-semibold text-slate-950 leading-snug">
+            <h3 className="font-editorial text-lg font-semibold text-indigo-950 leading-snug">
               {title}
             </h3>
             <p className="mt-1 text-xs text-slate-500 tabular-nums">{countSummary}</p>
@@ -81,7 +81,7 @@ const SignalCardShell: React.FC<SignalCardShellProps> = ({
         <div className="mt-4">{children}</div>
       </div>
 
-      <div className="mt-4 pt-3.5 border-t border-slate-200/80 space-y-2">
+      <div className="mt-4 pt-3.5 border-t border-violet-200/75 space-y-2">
         <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed">{interpretation}</p>
         <p className="text-[11px] font-medium text-slate-500">{CAUSATION_LABEL}</p>
       </div>
@@ -455,8 +455,8 @@ export const WorkforceSignalsSection: React.FC<WorkforceSignalsSectionProps> = (
             Observed association, not proof of causation.
           </p>
         </div>
-        <div className="bg-[#FAFBFD] border border-slate-200/90 rounded-2xl p-10 text-center shadow-sm">
-          <h3 className="font-editorial text-xl font-semibold text-slate-950">
+        <div className="lavender-card border rounded-3xl p-10 text-center shadow-sm">
+          <h3 className="font-editorial text-xl font-semibold text-indigo-950">
             No Records in Filtered Cohort
           </h3>
           <p className="mt-2 text-sm text-slate-500">
@@ -557,7 +557,7 @@ export const WorkforceSignalsSection: React.FC<WorkforceSignalsSectionProps> = (
       </div>
 
       {/* Special Visual Emphasis Spotlight Card: High-Performing Employees Who Exited */}
-      <article className="bg-[#0C142B] border border-violet-500/40 rounded-2xl p-6 sm:p-7 text-slate-100 shadow-sm">
+      <article className="bg-gradient-to-br from-[#14173A] via-[#171A43] to-[#201A4A] border border-violet-300/35 rounded-3xl p-6 sm:p-7 text-slate-100 shadow-lg">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-cyan-300 tracking-wide">
